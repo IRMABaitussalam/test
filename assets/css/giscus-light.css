@@ -81,6 +81,13 @@ main {
   --color-neutral-muted: rgba(4, 120, 87, 0.08);
 }
 
+:host, html {
+  --font-family-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-family-monospace: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-family-serif: "Playfair Display", "Amiri", Georgia, serif;
+  --font-family-default: var(--font-family-serif);
+}
+
 /* =========================================================
    OVERRIDE SPESIFIK
    ========================================================= */
@@ -118,27 +125,6 @@ main .gsc-comment-box-tabs .BtnGroup-item[aria-selected="true"] {
 main .gsc-comment-box-tabs .BtnGroup-item:hover {
   color: var(--color-fg-default) !important;
   background: transparent !important;
-}
-
-/* 3. Reaction — tanpa background */
-main .gsc-reactions-button {
-  border-radius: 999px !important;
-  border: 1px solid var(--color-border-default) !important;
-  background-color: transparent !important;
-  color: var(--color-fg-muted) !important;
-}
-main .gsc-reactions-button:hover {
-  background-color: transparent !important;
-  border-color: var(--color-btn-hover-border) !important;
-  color: var(--color-accent-fg) !important;
-}
-main .gsc-social-reaction-summary-item {
-  background-color: transparent !important;
-  border-color: var(--color-border-default) !important;
-}
-main .gsc-social-reaction-summary-item:hover:enabled {
-  background-color: transparent !important;
-  border-color: var(--color-accent-emphasis) !important;
 }
 
 /* 4. Tombol — lebih menyatu */
