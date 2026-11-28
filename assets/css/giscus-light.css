@@ -1,42 +1,44 @@
 /* =========================================================
    GISCUS CUSTOM THEME - LIGHT MODE
-   Dipetakan dari palet website IRMA Baitussalam
+   Lengkap berdasarkan globals.css & base.css Giscus
    ========================================================= */
 main {
-  /* --- Latar Belakang (Canvas) --- */
-  --color-canvas-default: #ffffff;       /* Latar card utama */
-  --color-canvas-subtle: #f9faf6;        /* Latar area input & card sekunder */
-  --color-canvas-inset: #f0f5f0;         /* Latar area dalam (misal: code block) */
-  --color-canvas-overlay: #ffffff;       /* Latar dropdown/modal */
+  /* --- Canvas (Background) --- */
+  --color-canvas-default: #ffffff;
+  --color-canvas-subtle: #f9faf6;
+  --color-canvas-inset: #f0f5f0;
+  --color-canvas-overlay: #ffffff;
 
-  /* --- Teks (Foreground) --- */
-  --color-fg-default: #0a2818;           /* Teks utama */
-  --color-fg-muted: #4a6b5a;             /* Teks sekunder (timestamp, info) */
-  --color-fg-subtle: #7a9a89;            /* Teks tersier (placeholder, icon) */
+  /* --- Foreground (Text) --- */
+  --color-fg-default: #0a2818;
+  --color-fg-muted: #4a6b5a;
+  --color-fg-subtle: #7a9a89;
+  --color-fg-on-emphasis: #ffffff;
 
   /* --- Border --- */
-  --color-border-default: #d1fae5;       /* Border card, tombol, input */
-  --color-border-muted: #d1fae5;         /* Border sekunder */
+  --color-border-default: #d1fae5;
+  --color-border-muted: #d1fae5;
+  --color-border-subtle: #d1fae5;
 
-  /* --- Aksen (Link, Fokus) --- */
-  --color-accent-fg: #047857;            /* Warna link & outline fokus */
-  --color-accent-emphasis: #047857;      /* Warna aksen tebal */
-  --color-accent-muted: rgba(4, 120, 87, 0.4); /* Aksen transparan */
-  --color-accent-subtle: #d1fae5;        /* Latar aksen lembut (highlight) */
+  /* --- Accent --- */
+  --color-accent-fg: #047857;
+  --color-accent-emphasis: #047857;
+  --color-accent-muted: rgba(4, 120, 87, 0.4);
+  --color-accent-subtle: #d1fae5;
 
-  /* --- Tombol (Button) --- */
-  --color-btn-text: #0a2818;             /* Teks tombol sekunder */
-  --color-btn-bg: #f0f5f0;               /* Latar tombol sekunder */
-  --color-btn-border: #d1fae5;           /* Border tombol sekunder */
-  --color-btn-hover-bg: #d1fae5;         /* Latar tombol saat hover */
-  --color-btn-hover-border: #b8941f;     /* Border tombol saat hover (aksen emas) */
+  /* --- Button (Secondary) --- */
+  --color-btn-text: #0a2818;
+  --color-btn-bg: #f0f5f0;
+  --color-btn-border: #d1fae5;
+  --color-btn-hover-bg: #d1fae5;
+  --color-btn-hover-border: #b8941f;
   --color-btn-active-bg: #d1fae5;
   --color-btn-active-border: #b8941f;
   --color-btn-selected-bg: #f0f5f0;
   --color-btn-counter-bg: #d1fae5;
   --color-btn-counter-border: #d1fae5;
 
-  /* Tombol Primer (jika ada) */
+  /* --- Button (Primary) --- */
   --color-btn-primary-text: #ffffff;
   --color-btn-primary-bg: #047857;
   --color-btn-primary-border: #047857;
@@ -44,30 +46,77 @@ main {
   --color-btn-primary-hover-border: #065f46;
   --color-btn-primary-selected-bg: #065f46;
 
-  /* --- Status & Reaction --- */
+  /* --- Social Reaction --- */
+  --color-social-reaction-bg-hover: #d1fae5;
+  --color-social-reaction-bg-reacted: #d1fae5;
+  --color-social-reaction-border: #d1fae5;
+  --color-social-reaction-text: #0a2818;
+
+  /* --- Status --- */
   --color-success-fg: #047857;
   --color-danger-fg: #dc2626;
   --color-attention-fg: #b8941f;
-  --color-social-reaction-bg-hover: #d1fae5; /* Latar reaction saat hover */
 
-  /* --- Font Families --- */
+  /* --- Font --- */
   --font-family-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-family-monospace: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* --- Shadow --- */
+  --color-shadow-default: rgba(6, 78, 59, 0.08);
+  --color-shadow-medium: rgba(6, 78, 59, 0.12);
 }
 
-/* Menyesuaikan border-radius card & tombol */
-main .gsc-comment-box,
+/* ===== Penyesuaian Visual (Card, Tombol, Reaction) ===== */
+
+/* Card Komentar */
 main .gsc-comment,
+main .gsc-comment-box,
 main .gsc-reactions {
-  border-radius: var(--radius-lg) !important;
-}
-main .gsc-comment-box-textarea {
-  border-radius: var(--radius-md) !important;
+  border-radius: var(--radius-lg, 20px) !important;
+  border: 1px solid var(--color-border-default) !important;
   background-color: var(--color-canvas-default) !important;
+  box-shadow: 0 4px 20px var(--color-shadow-default) !important;
 }
-main .gsc-comment-box-tabs button {
-  border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+
+/* Textarea */
+main .gsc-comment-box-textarea {
+  border-radius: var(--radius-md, 14px) !important;
+  background-color: var(--color-canvas-default) !important;
+  border: 1px solid var(--color-border-default) !important;
+  color: var(--color-fg-default) !important;
 }
+
+/* Tombol Reaction */
 main .gsc-reactions-button {
   border-radius: 999px !important;
+  border: 1px solid var(--color-border-default) !important;
+  background-color: var(--color-btn-bg) !important;
+  color: var(--color-btn-text) !important;
+}
+main .gsc-reactions-button:hover {
+  background-color: var(--color-btn-hover-bg) !important;
+  border-color: var(--color-btn-hover-border) !important;
+}
+
+/* Tab "Tulis" / "Pratinjau" */
+main .gsc-comment-box-tabs button {
+  border-radius: var(--radius-md, 14px) var(--radius-md, 14px) 0 0 !important;
+  background-color: var(--color-btn-bg) !important;
+  color: var(--color-btn-text) !important;
+}
+main .gsc-comment-box-tabs button[aria-selected="true"] {
+  background-color: var(--color-canvas-default) !important;
+  border-bottom-color: transparent !important;
+}
+
+/* Tombol "Masuk dengan GitHub" */
+main .gsc-comment-box button[type="submit"],
+main .gsc-comment-box .gsc-comment-box-submit {
+  border-radius: 999px !important;
+  background-color: var(--color-btn-primary-bg) !important;
+  color: var(--color-btn-primary-text) !important;
+  border: 1px solid var(--color-btn-primary-border) !important;
+}
+main .gsc-comment-box button[type="submit"]:hover {
+  background-color: var(--color-btn-primary-hover-bg) !important;
 }
