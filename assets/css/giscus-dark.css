@@ -85,7 +85,7 @@ main {
   --font-family-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-family-monospace: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --font-family-serif: "Playfair Display", "Amiri", Georgia, serif;
-  --font-family-default: var(--font-family-serif);
+  --font-family-default: var(--font-family-sans);
 }
 
 /* =========================================================
@@ -94,8 +94,7 @@ main {
    ========================================================= */
 
 main .gsc-comment,
-main .gsc-comment-box,
-main .gsc-reactions {
+main .gsc-comment-box {
   border-radius: 20px !important;
   border: 1px solid var(--color-border-default) !important;
   background-color: var(--color-canvas-default) !important;
