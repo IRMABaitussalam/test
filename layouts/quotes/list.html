@@ -1,0 +1,90 @@
+{{ define "main" }}
+<article class="page-quotes">
+  <header class="page-header reveal">
+    <p class="section-kicker"><i class="fa-solid fa-quote-left"></i> Quotes</p>
+    <h1>{{ .Title }}</h1>
+    {{ partial "divider.html" . }}
+    <p class="page-description">
+      Kumpulan kutipan inspiratif dari anggota dan alumni IRMA Baitussalam.
+    </p>
+  </header>
+
+  <!-- Search Bar -->
+  <div class="quotes-search reveal">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="quote-search" placeholder="Cari quote, penulis, atau kata kunci..." aria-label="Cari quote">
+    <button id="clear-search" class="quotes-search-clear" hidden aria-label="Hapus pencarian">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="quotes-list" id="quotes-list">
+    {{ range .Pages.ByParam "number" }}
+      <a href="{{ .RelPermalink }}" class="quote-card reveal" data-search="{{ .Title }} {{ .Params.author }} {{ .Params.quote }}">
+        {{ with .Params.image }}
+        <div class="quote-card-thumb">
+          <img src="{{ . | relURL }}" alt="Quote {{ $.Title }}" loading="lazy">
+        </div>
+        {{ end }}
+        <div class="quote-card-content">
+          <div class="quote-card-header">
+            <span class="quote-card-badge">{{ .Title }}</span>
+            <span class="quote-card-date">
+              <i class="fa-regular fa-calendar"></i>
+              {{ .Date.Format "2 January 2006" }}
+            </span>
+          </div>
+          <p class="quote-card-text">"{{ .Params.quote }}"</p>
+          <div class="quote-card-footer">
+            <span class="quote-card-author">
+              <i class="fa-solid fa-user"></i>
+              {{ .Params.author }}
+            </span>
+            <span class="quote-card-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+        </div>
+      </a>
+    {{ end }}
+  </div>
+
+  <p id="no-quote-result" class="quotes-no-result" hidden>Tidak ada quote yang cocok dengan pencarian Anda.</p>
+</article>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var input = document.getElementById('quote-search');
+    var clearBtn = document.getElementById('clear-search');
+    var cards = document.querySelectorAll('#quotes-list .quote-card');
+    var noResult = document.getElementById('no-quote-result');
+
+    if (!input) return;
+
+    function filter() {
+      var val = input.value.trim().toLowerCase();
+      var visible = 0;
+
+      cards.forEach(function (card) {
+        var hay = (card.dataset.search || '').toLowerCase();
+        if (!val || hay.indexOf(val) !== -1) {
+          card.style.display = '';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      clearBtn.hidden = !val;
+      noResult.hidden = visible > 0;
+    }
+
+    input.addEventListener('input', filter);
+    clearBtn.addEventListener('click', function () {
+      input.value = '';
+      filter();
+      input.focus();
+    });
+  });
+</script>
+{{ end }}

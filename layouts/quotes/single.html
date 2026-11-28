@@ -1,0 +1,85 @@
+{{ define "main" }}
+<article class="page-quote-single">
+  <nav class="quote-breadcrumb">
+    <a href="{{ "quotes/" | relURL }}"><i class="fa-solid fa-arrow-left"></i> Semua Quotes</a>
+  </nav>
+
+  <header class="quote-single-header reveal">
+    <p class="section-kicker"><i class="fa-solid fa-quote-left"></i> {{ .Title }}</p>
+    <div class="quote-single-meta">
+      <span><i class="fa-regular fa-calendar"></i> {{ .Date.Format "2 January 2006" }}</span>
+      <span><i class="fa-solid fa-user"></i> {{ .Params.author }}</span>
+    </div>
+  </header>
+
+  {{ with .Params.image }}
+  <div class="quote-single-image reveal delay-1">
+    <img src="{{ . | relURL }}" alt="Quote {{ $.Title }}" loading="lazy">
+  </div>
+  {{ end }}
+
+  <blockquote class="quote-single-body reveal delay-1">
+    <i class="fa-solid fa-quote-left quote-single-mark"></i>
+    <p>{{ .Params.quote }}</p>
+  </blockquote>
+
+  {{ if or .Params.social .Params.download }}
+  <div class="quote-actions reveal delay-2">
+    {{ with .Params.social }}
+      {{ if or .facebook .x .youtube .tiktok }}
+      <div class="quote-share">
+        <span class="quote-action-label"><i class="fa-solid fa-link"></i> Lihat di:</span>
+        {{ with .facebook }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="Lihat di Facebook"><i class="fa-brands fa-facebook-f"></i></a>{{ end }}
+        {{ with .x }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="Lihat di X"><i class="fa-brands fa-x-twitter"></i></a>{{ end }}
+        {{ with .youtube }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="Lihat di YouTube"><i class="fa-brands fa-youtube"></i></a>{{ end }}
+        {{ with .tiktok }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="Lihat di TikTok"><i class="fa-brands fa-tiktok"></i></a>{{ end }}
+      </div>
+      {{ end }}
+    {{ end }}
+    {{ with .Params.download }}
+      {{ if or .hd .normal .low }}
+      <div class="quote-download">
+        <span class="quote-action-label"><i class="fa-solid fa-download"></i> Unduh:</span>
+        {{ with .hd }}<a href="{{ . | relURL }}" download class="quote-download-btn">HD</a>{{ end }}
+        {{ with .normal }}<a href="{{ . | relURL }}" download class="quote-download-btn">Normal</a>{{ end }}
+        {{ with .low }}<a href="{{ . | relURL }}" download class="quote-download-btn">Low</a>{{ end }}
+      </div>
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{/* Explicit pagination by number (guaranteed order) */}}
+  {{ $quotes := .CurrentSection.Pages.ByParam "number" }}
+  {{ $current := . }}
+  {{ $total := len $quotes }}
+  {{ $idx := 0 }}
+  {{ range $i, $p := $quotes }}
+    {{ if eq $p $current }}{{ $idx = $i }}{{ end }}
+  {{ end }}
+
+  <div class="quote-navigation reveal delay-2">
+    {{ if gt $idx 0 }}
+      {{ $prev := index $quotes (sub $idx 1) }}
+      <a href="{{ $prev.RelPermalink }}" class="quote-nav-btn">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>{{ $prev.Title }}</span>
+      </a>
+    {{ else }}<span></span>{{ end }}
+    {{ if lt (add $idx 1) $total }}
+      {{ $next := index $quotes (add $idx 1) }}
+      <a href="{{ $next.RelPermalink }}" class="quote-nav-btn quote-nav-btn--next">
+        <span>{{ $next.Title }}</span>
+        <i class="fa-solid fa-chevron-right"></i>
+      </a>
+    {{ end }}
+  </div>
+
+  <section class="quote-comments reveal">
+    <h2 class="quote-comments-title">
+      <i class="fa-solid fa-comments"></i> Komentar
+    </h2>
+    {{ partial "giscus.html" . }}
+  </section>
+</article>
+{{ end }}

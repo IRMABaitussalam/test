@@ -193,8 +193,15 @@ async function fetchWithDayCache(url) {
   btn.addEventListener('click', function () {
     var current = document.documentElement.getAttribute('data-theme');
     var next = current === 'dark' ? 'light' : 'dark';
+    
+    // Ganti tema website
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
+
+    // Sinkronisasi tema komentar
+    if (typeof window.updateGiscusTheme === 'function') {
+      window.updateGiscusTheme(next);
+    }
   });
 })();
 

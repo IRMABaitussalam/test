@@ -1,0 +1,73 @@
+/* =========================================================
+   GISCUS CUSTOM THEME - LIGHT MODE
+   Dipetakan dari palet website IRMA Baitussalam
+   ========================================================= */
+main {
+  /* --- Latar Belakang (Canvas) --- */
+  --color-canvas-default: #ffffff;       /* Latar card utama */
+  --color-canvas-subtle: #f9faf6;        /* Latar area input & card sekunder */
+  --color-canvas-inset: #f0f5f0;         /* Latar area dalam (misal: code block) */
+  --color-canvas-overlay: #ffffff;       /* Latar dropdown/modal */
+
+  /* --- Teks (Foreground) --- */
+  --color-fg-default: #0a2818;           /* Teks utama */
+  --color-fg-muted: #4a6b5a;             /* Teks sekunder (timestamp, info) */
+  --color-fg-subtle: #7a9a89;            /* Teks tersier (placeholder, icon) */
+
+  /* --- Border --- */
+  --color-border-default: #d1fae5;       /* Border card, tombol, input */
+  --color-border-muted: #d1fae5;         /* Border sekunder */
+
+  /* --- Aksen (Link, Fokus) --- */
+  --color-accent-fg: #047857;            /* Warna link & outline fokus */
+  --color-accent-emphasis: #047857;      /* Warna aksen tebal */
+  --color-accent-muted: rgba(4, 120, 87, 0.4); /* Aksen transparan */
+  --color-accent-subtle: #d1fae5;        /* Latar aksen lembut (highlight) */
+
+  /* --- Tombol (Button) --- */
+  --color-btn-text: #0a2818;             /* Teks tombol sekunder */
+  --color-btn-bg: #f0f5f0;               /* Latar tombol sekunder */
+  --color-btn-border: #d1fae5;           /* Border tombol sekunder */
+  --color-btn-hover-bg: #d1fae5;         /* Latar tombol saat hover */
+  --color-btn-hover-border: #b8941f;     /* Border tombol saat hover (aksen emas) */
+  --color-btn-active-bg: #d1fae5;
+  --color-btn-active-border: #b8941f;
+  --color-btn-selected-bg: #f0f5f0;
+  --color-btn-counter-bg: #d1fae5;
+  --color-btn-counter-border: #d1fae5;
+
+  /* Tombol Primer (jika ada) */
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #047857;
+  --color-btn-primary-border: #047857;
+  --color-btn-primary-hover-bg: #065f46;
+  --color-btn-primary-hover-border: #065f46;
+  --color-btn-primary-selected-bg: #065f46;
+
+  /* --- Status & Reaction --- */
+  --color-success-fg: #047857;
+  --color-danger-fg: #dc2626;
+  --color-attention-fg: #b8941f;
+  --color-social-reaction-bg-hover: #d1fae5; /* Latar reaction saat hover */
+
+  /* --- Font Families --- */
+  --font-family-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-family-monospace: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* Menyesuaikan border-radius card & tombol */
+main .gsc-comment-box,
+main .gsc-comment,
+main .gsc-reactions {
+  border-radius: var(--radius-lg) !important;
+}
+main .gsc-comment-box-textarea {
+  border-radius: var(--radius-md) !important;
+  background-color: var(--color-canvas-default) !important;
+}
+main .gsc-comment-box-tabs button {
+  border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+}
+main .gsc-reactions-button {
+  border-radius: 999px !important;
+}

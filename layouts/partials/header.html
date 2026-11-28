@@ -21,6 +21,9 @@
       <a href="{{ "galeri/" | relURL }}" class="{{ if strings.Contains .RelPermalink "galeri" }}active{{ end }}">
         <i class="fa-solid fa-images"></i> Galeri
       </a>
+<a href="{{ "quotes/" | relURL }}" class="{{ if strings.Contains .RelPermalink "quotes" }}active{{ end }}">
+    <i class="fa-solid fa-quote-left"></i> Quotes
+  </a>
       <a href="{{ "kuesioner/" | relURL }}" class="{{ if strings.Contains .RelPermalink "kuesioner" }}active{{ end }}">
         <i class="fa-solid fa-clipboard-list"></i> Kuesioner
       </a>

@@ -1127,3 +1127,476 @@ body.no-scroll { overflow: hidden; }
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.15em;
 }
+/* =========================================================
+   HALAMAN QUOTES
+   ========================================================= */
+
+/* ===== Daftar Quote ===== */
+.page-quotes .quotes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* === Search Bar === */
+.quotes-search {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.quotes-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.12);
+}
+[data-theme="dark"] .quotes-search:focus-within {
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15);
+}
+.quotes-search > i {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  margin-right: 0.6rem;
+}
+.quotes-search input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  padding: 0.35rem 0;
+}
+.quotes-search-clear {
+  background: transparent;
+  border: none;
+  color: var(--text-soft);
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.quotes-search-clear:hover {
+  background: var(--bg-alt);
+  color: var(--error);
+}
+.quotes-no-result {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 2rem 0;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* === Quote Card === */
+.quote-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.5rem 1.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.quote-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--gold-400), var(--gold-600));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s var(--ease);
+}
+.quote-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+.quote-card:hover::before {
+  transform: scaleY(1);
+}
+
+.quote-card-thumb {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+.quote-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.quote-card:hover .quote-card-thumb img {
+  transform: scale(1.08);
+}
+
+.quote-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.quote-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+.quote-card-badge {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.quote-card-date {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.quote-card-text {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+.quote-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.quote-card-author {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.quote-card-author i {
+  color: var(--gold);
+  font-size: 0.75rem;
+}
+.quote-card-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  transition: all 0.25s var(--ease);
+}
+.quote-card:hover .quote-card-arrow {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateX(2px);
+}
+[data-theme="dark"] .quote-card:hover .quote-card-arrow {
+  color: #051a12;
+}
+
+/* ===== Single Quote ===== */
+.page-quote-single {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.quote-breadcrumb {
+  margin-bottom: 1.5rem;
+}
+.quote-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+.quote-breadcrumb a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quote-single-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.quote-single-meta {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  flex-wrap: wrap;
+}
+.quote-single-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.quote-single-image {
+  max-width: 100%;
+  margin: 0 auto 1.5rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+.quote-single-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.quote-single-body {
+  position: relative;
+  padding: 1.5rem 2rem 1.5rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.quote-single-mark {
+  position: static;
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.5;
+  margin-top: 0.25rem;
+}
+.quote-single-body p {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--text);
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* === Action buttons: Share & Download === */
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.quote-share,
+.quote-download {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.quote-action-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.quote-action-label i {
+  color: var(--gold);
+  font-size: 0.75rem;
+}
+.quote-share a {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.quote-share a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+[data-theme="dark"] .quote-share a:hover {
+  color: #051a12;
+}
+.quote-download-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.quote-download-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+[data-theme="dark"] .quote-download-btn:hover {
+  color: #051a12;
+}
+
+/* === Navigasi prev/next === */
+.quote-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+.quote-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.25s var(--ease);
+}
+.quote-nav-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-1px);
+}
+
+/* === Komentar Disqus === */
+.quote-comments {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+}
+.quote-comments-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.quote-comments-title i {
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+/* ===== Responsif Mobile ===== */
+@media (max-width: 520px) {
+  .quote-card {
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  .quote-card-thumb {
+    width: 100%;
+    height: 180px;
+  }
+  .quote-card-text {
+    font-size: 0.95rem;
+  }
+
+  .quote-single-body {
+    padding: 1.25rem 1.5rem 1.25rem 1.25rem;
+    gap: 0.85rem;
+  }
+  .quote-single-mark {
+    font-size: 1.25rem;
+  }
+  .quote-single-body p {
+    font-size: 1rem;
+  }
+
+  .quote-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .quote-navigation {
+    flex-direction: column;
+  }
+  .quote-nav-btn {
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   GISCUS IFRAME CONTAINER STYLING
+   ========================================================= */
+.giscus-container {
+  margin-top: 1.5rem;
+  /* Samakan dengan gaya card komentar Anda */
+  border-radius: var(--radius-lg);
+  overflow: hidden; /* Penting agar iframe mengikuti border radius */
+}
+
+/* Anda tidak bisa menargetkan elemen di dalam iframe,
+   tetapi Anda bisa menata containernya. */
+iframe.giscus-frame {
+  width: 100%;
+  border: none;
+  /* Latar belakang transparan agar menyatu dengan card */
+  background-color: transparent;
+}

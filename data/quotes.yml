@@ -1,0 +1,50 @@
+# =========================================================
+# DATA QUOTES
+# =========================================================
+# Cara tambah quote:
+#   1. Salin blok di bawah
+#   2. Ganti number (auto jadi /quotes/part/{number}/)
+#   3. Ganti date, author, quote
+#   4. Isi image (opsional) — taruh gambar di static/quote-images/
+#   5. Isi social & download (opsional)
+# Simpan, Hugo otomatis generate halaman baru.
+# =========================================================
+
+- number: 1
+  date: 2023-04-08
+  author: "Tiara Putri"
+  quote: "Apa yang menurutmu baik, belum tentu baik di hadapan Allah. Apa yang menurutmu buruk, belum tentu buruk di hadapan Allah. Allah tahu. Sedangkan kamu tidak."
+  image: "/quote-images/quotes-part-1.jpg"
+  social:
+    facebook: "https://www.facebook.com/100091427423487/posts/115941978130049/"
+    x: "https://x.com/irmasman22garut/status/1644502961454977024"
+    youtube: "https://youtube.com/shorts/rQYuyhuAjzs"
+    tiktok: "https://vm.tiktok.com/ZSMyHyuuj/"
+  download:
+    hd: "/quote-images/quotes-part-1.jpg"
+    normal: "/quote-images/quotes-part-1-normal.jpg"
+    low: "/quote-images/quotes-part-1-low.jpg"
+
+- number: 2
+  date: 2023-04-08
+  author: "Siti Patimah Nurhamidah"
+  quote: "Kesopanan lebih dihargai daripada umur, karena etika dilihat dari tutur katanya, bukan dari umurnya."
+  image: "/quote-images/quotes-part-2.jpg"
+  social:
+    facebook: ""
+    x: ""
+    youtube: ""
+    tiktok: ""
+  download: {}
+
+- number: 3
+  date: 2023-04-10
+  author: "Gilang Ramdani"
+  quote: "Jangan menunggu jadi baik untuk berbuat baik. Justru dengan berbuat baik, kita menjadi lebih baik."
+  image: "/quote-images/quotes-part-3.jpg"
+  social:
+    facebook: ""
+    x: ""
+    youtube: ""
+    tiktok: ""
+  download: {}

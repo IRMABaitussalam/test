@@ -1,0 +1,58 @@
+{{ $lightCSS := resources.Get "css/giscus-light.css" | minify | fingerprint }}
+{{ $darkCSS := resources.Get "css/giscus-dark.css" | minify | fingerprint }}
+
+<div class="giscus-container" id="giscus-comments"
+     data-giscus-light="{{ $lightCSS.Permalink }}"
+     data-giscus-dark="{{ $darkCSS.Permalink }}">
+</div>
+
+<script>
+  (function () {
+    var container = document.getElementById('giscus-comments');
+    if (!container) return;
+
+    // Baca URL CSS dari data-attribute yang di-generate Hugo
+    var lightUrl = container.getAttribute('data-giscus-light');
+    var darkUrl = container.getAttribute('data-giscus-dark');
+
+    var currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var themeUrl = currentTheme === 'dark' ? darkUrl : lightUrl;
+
+    var script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', 'IRMABaitussalam/irmabaitussalam.github.io');
+    script.setAttribute('data-repo-id', 'R_kgDOJfzIlw');
+    script.setAttribute('data-category', 'Announcements');
+    script.setAttribute('data-category-id', 'DIC_kwDOJfzIl84DMMtv');
+    script.setAttribute('data-mapping', 'pathname');
+    script.setAttribute('data-strict', '1');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '1');
+    script.setAttribute('data-input-position', 'top');
+    
+    // Gunakan URL absolut dari Hugo Pipes
+    script.setAttribute('data-theme', themeUrl);
+    
+    script.setAttribute('data-lang', 'id');
+    script.setAttribute('crossorigin', 'anonymous');
+    script.async = true;
+
+    container.appendChild(script);
+  })();
+
+  // Fungsi global untuk mengganti tema Giscus saat tombol tema diklik
+  window.updateGiscusTheme = function (theme) {
+    var iframe = document.querySelector('iframe.giscus-frame');
+    if (!iframe) return;
+
+    var container = document.getElementById('giscus-comments');
+    var lightUrl = container.getAttribute('data-giscus-light');
+    var darkUrl = container.getAttribute('data-giscus-dark');
+    var newThemeUrl = theme === 'dark' ? darkUrl : lightUrl;
+
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: newThemeUrl } } },
+      'https://giscus.app'
+    );
+  };
+</script>
