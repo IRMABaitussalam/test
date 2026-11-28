@@ -1,32 +1,34 @@
 /* =========================================================
    GISCUS CUSTOM THEME - DARK MODE
-   Lengkap berdasarkan globals.css & base.css Giscus
+   Lengkap berdasarkan globals.css, base.css & tema resmi Giscus
    ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
 main {
-  /* --- Canvas --- */
+  /* ===== Canvas ===== */
   --color-canvas-default: #0f3d2e;
   --color-canvas-subtle: #051a12;
   --color-canvas-inset: #0a2818;
   --color-canvas-overlay: #0f3d2e;
 
-  /* --- Foreground --- */
+  /* ===== Foreground ===== */
   --color-fg-default: #ecfdf5;
   --color-fg-muted: #a7c9b8;
   --color-fg-subtle: #6b9481;
   --color-fg-on-emphasis: #051a12;
 
-  /* --- Border --- */
+  /* ===== Border ===== */
   --color-border-default: rgba(52, 211, 153, 0.15);
   --color-border-muted: rgba(52, 211, 153, 0.15);
   --color-border-subtle: rgba(52, 211, 153, 0.15);
 
-  /* --- Accent --- */
+  /* ===== Accent ===== */
   --color-accent-fg: #34d399;
   --color-accent-emphasis: #34d399;
   --color-accent-muted: rgba(52, 211, 153, 0.4);
   --color-accent-subtle: rgba(52, 211, 153, 0.15);
 
-  /* --- Button (Secondary) --- */
+  /* ===== Button (Secondary) ===== */
   --color-btn-text: #ecfdf5;
   --color-btn-bg: #0a2818;
   --color-btn-border: rgba(52, 211, 153, 0.15);
@@ -37,81 +39,143 @@ main {
   --color-btn-selected-bg: #0a2818;
   --color-btn-counter-bg: rgba(52, 211, 153, 0.15);
   --color-btn-counter-border: rgba(52, 211, 153, 0.15);
+  --color-btn-shadow: 0 0 transparent;
+  --color-btn-inset-shadow: 0 0 transparent;
 
-  /* --- Button (Primary) --- */
+  /* ===== Button (Primary) ===== */
   --color-btn-primary-text: #051a12;
   --color-btn-primary-bg: #34d399;
   --color-btn-primary-border: #34d399;
   --color-btn-primary-hover-bg: #6ee7b7;
   --color-btn-primary-hover-border: #6ee7b7;
   --color-btn-primary-selected-bg: #6ee7b7;
+  --color-btn-primary-shadow: 0 0 transparent;
+  --color-btn-primary-inset-shadow: 0 0 transparent;
 
-  /* --- Social Reaction --- */
-  --color-social-reaction-bg-hover: rgba(52, 211, 153, 0.2);
-  --color-social-reaction-bg-reacted: rgba(52, 211, 153, 0.25);
-  --color-social-reaction-border: rgba(52, 211, 153, 0.3);
+  /* ===== Segmented Control (Tab) ===== */
+  --color-segmented-control-bg: #0a2818;
+  --color-segmented-control-button-bg: #0f3d2e;
+  --color-segmented-control-button-selected-border: #e8c96a;
+
+  /* ===== Social Reaction ===== */
+  --color-social-reaction-bg-hover: transparent;
+  --color-social-reaction-bg-reacted: transparent;
+  --color-social-reaction-border: rgba(52, 211, 153, 0.15);
   --color-social-reaction-text: #ecfdf5;
 
-  /* --- Status --- */
+  /* ===== Status ===== */
   --color-success-fg: #34d399;
   --color-danger-fg: #f87171;
   --color-attention-fg: #e8c96a;
 
-  /* --- Font --- */
+  /* ===== Font ===== */
   --font-family-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-family-monospace: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-family-serif: "Playfair Display", "Amiri", Georgia, serif;
 
-  /* --- Shadow --- */
+  /* ===== Shadow ===== */
   --color-shadow-default: rgba(0, 0, 0, 0.45);
   --color-shadow-medium: rgba(0, 0, 0, 0.55);
+
+  /* ===== Neutral ===== */
+  --color-neutral-muted: rgba(52, 211, 153, 0.1);
 }
 
-/* ===== Penyesuaian Visual (Card, Tombol, Reaction) ===== */
+/* =========================================================
+   OVERRIDE SPESIFIK (sama dengan light, hanya warna beda)
+   ========================================================= */
 
 main .gsc-comment,
 main .gsc-comment-box,
 main .gsc-reactions {
-  border-radius: var(--radius-lg, 20px) !important;
+  border-radius: 20px !important;
   border: 1px solid var(--color-border-default) !important;
   background-color: var(--color-canvas-default) !important;
   box-shadow: 0 4px 20px var(--color-shadow-default) !important;
 }
 
-main .gsc-comment-box-textarea {
-  border-radius: var(--radius-md, 14px) !important;
-  background-color: var(--color-canvas-default) !important;
-  border: 1px solid var(--color-border-default) !important;
+main .gsc-comment-box-tabs {
+  border-radius: 20px 20px 0 0 !important;
+  background-color: var(--color-canvas-subtle) !important;
+}
+main .gsc-comment-box-tabs .BtnGroup-item {
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  background: transparent !important;
+  color: var(--color-fg-muted) !important;
+  border-radius: 0 !important;
+  transition: all 0.2s ease !important;
+}
+main .gsc-comment-box-tabs .BtnGroup-item--selected,
+main .gsc-comment-box-tabs .BtnGroup-item[aria-selected="true"] {
+  background: transparent !important;
+  color: var(--color-accent-fg) !important;
+  border-bottom: 2px solid var(--color-accent-fg) !important;
+  font-weight: 700 !important;
+}
+main .gsc-comment-box-tabs .BtnGroup-item:hover {
   color: var(--color-fg-default) !important;
+  background: transparent !important;
 }
 
 main .gsc-reactions-button {
   border-radius: 999px !important;
   border: 1px solid var(--color-border-default) !important;
-  background-color: var(--color-btn-bg) !important;
-  color: var(--color-btn-text) !important;
+  background-color: transparent !important;
+  color: var(--color-fg-muted) !important;
 }
 main .gsc-reactions-button:hover {
+  background-color: transparent !important;
+  border-color: var(--color-btn-hover-border) !important;
+  color: var(--color-accent-fg) !important;
+}
+main .gsc-social-reaction-summary-item {
+  background-color: transparent !important;
+  border-color: var(--color-border-default) !important;
+}
+main .gsc-social-reaction-summary-item:hover:enabled {
+  background-color: transparent !important;
+  border-color: var(--color-accent-emphasis) !important;
+}
+
+main .btn {
+  border-radius: 999px !important;
+  border: 1px solid var(--color-btn-border) !important;
+  background-color: var(--color-btn-bg) !important;
+  color: var(--color-btn-text) !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+main .btn:hover {
   background-color: var(--color-btn-hover-bg) !important;
   border-color: var(--color-btn-hover-border) !important;
 }
-
-main .gsc-comment-box-tabs button {
-  border-radius: var(--radius-md, 14px) var(--radius-md, 14px) 0 0 !important;
-  background-color: var(--color-btn-bg) !important;
-  color: var(--color-btn-text) !important;
-}
-main .gsc-comment-box-tabs button[aria-selected="true"] {
-  background-color: var(--color-canvas-default) !important;
-  border-bottom-color: transparent !important;
-}
-
-main .gsc-comment-box button[type="submit"],
-main .gsc-comment-box .gsc-comment-box-submit {
-  border-radius: 999px !important;
+main .btn-primary {
   background-color: var(--color-btn-primary-bg) !important;
+  border-color: var(--color-btn-primary-border) !important;
   color: var(--color-btn-primary-text) !important;
-  border: 1px solid var(--color-btn-primary-border) !important;
 }
-main .gsc-comment-box button[type="submit"]:hover {
+main .btn-primary:hover {
   background-color: var(--color-btn-primary-hover-bg) !important;
+  border-color: var(--color-btn-primary-hover-border) !important;
+}
+
+main .gsc-comment-box-textarea {
+  border-radius: 14px 14px 0 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border: 1px solid var(--color-border-default) !important;
+  border-bottom: 1px dashed var(--color-border-default) !important;
+  background-color: var(--color-canvas-default) !important;
+  color: var(--color-fg-default) !important;
+}
+
+main .gsc-comment-box-textarea-extras {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-left-radius: 14px !important;
+  border-bottom-right-radius: 14px !important;
+  border: 1px solid var(--color-border-default) !important;
+  border-top: none !important;
+  background-color: var(--color-canvas-subtle) !important;
 }
