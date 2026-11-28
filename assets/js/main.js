@@ -501,17 +501,21 @@ function validateEmailDetailed(email) {
    11. STATE CAPTCHA PER FORM
    ========================================================= */
 var captchaState = {
-  email:     { verified: false, verifying: false, errorMessage: '' },
-  wa:        { verified: false, verifying: false, errorMessage: '' },
-  kuesioner: { verified: false, verifying: false, errorMessage: '' }
+  email:       { verified: false, verifying: false, errorMessage: '' },
+  wa:          { verified: false, verifying: false, errorMessage: '' },
+  kuesioner:   { verified: false, verifying: false, errorMessage: '' },
+  pendaftaran: { verified: false, verifying: false, errorMessage: '' }
 };
 
-window.onCaptchaEmailSuccess     = function (t) { handleCaptchaSuccess('email', t); };
-window.onCaptchaWaSuccess        = function (t) { handleCaptchaSuccess('wa', t); };
-window.onCaptchaKuesionerSuccess = function (t) { handleCaptchaSuccess('kuesioner', t); };
-window.onCaptchaEmailExpired     = function () { handleCaptchaExpired('email'); };
-window.onCaptchaWaExpired        = function () { handleCaptchaExpired('wa'); };
-window.onCaptchaKuesionerExpired = function () { handleCaptchaExpired('kuesioner'); };
+window.onCaptchaEmailSuccess       = function (t) { handleCaptchaSuccess('email', t); };
+window.onCaptchaWaSuccess          = function (t) { handleCaptchaSuccess('wa', t); };
+window.onCaptchaKuesionerSuccess   = function (t) { handleCaptchaSuccess('kuesioner', t); };
+window.onCaptchaPendaftaranSuccess = function (t) { handleCaptchaSuccess('pendaftaran', t); };
+
+window.onCaptchaEmailExpired       = function () { handleCaptchaExpired('email'); };
+window.onCaptchaWaExpired          = function () { handleCaptchaExpired('wa'); };
+window.onCaptchaKuesionerExpired   = function () { handleCaptchaExpired('kuesioner'); };
+window.onCaptchaPendaftaranExpired = function () { handleCaptchaExpired('pendaftaran'); };
 
 async function handleCaptchaSuccess(prefix, token) {
   var state = captchaState[prefix];
@@ -520,9 +524,12 @@ async function handleCaptchaSuccess(prefix, token) {
   state.verified = false;
   state.errorMessage = '';
 
-  var captchaError = prefix === 'kuesioner'
-    ? document.getElementById('captcha-error')
-    : document.getElementById('captcha-error-' + prefix);
+  var captchaError;
+  if (prefix === 'kuesioner') {
+    captchaError = document.getElementById('captcha-error');
+  } else {
+    captchaError = document.getElementById('captcha-error-' + prefix);
+  }
 
   if (captchaError) captchaError.textContent = 'Memverifikasi captcha...';
   var result = await verifyTokenOnServer(token);
@@ -1338,4 +1345,226 @@ async function loadHadith() {
       ro.observe(prayer);
     }
   }
+})();
+
+/* =========================================================
+   PENDAFTARAN (Open Recruitment — batas waktu Juli–November)
+   ========================================================= */
+(function initPendaftaran() {
+  var form = document.getElementById('pendaftaran-form');
+  var openEl = document.getElementById('pendaftaran-open');
+  var closedEl = document.getElementById('pendaftaran-closed');
+  if (!form || !openEl || !closedEl) return;
+
+  // ====== Konfigurasi periode ======
+  // Pendaftaran dibuka: 1 Juli – 30 November (setiap tahun)
+  // Tutup: 1 Desember – 30 Juni
+  var OPEN_MONTH_START = 6;  // Juli (0-indexed)
+  var OPEN_MONTH_END = 10;   // November
+
+  var GOOGLE_SCRIPT_URL_PENDAFTARAN = "https://script.google.com/macros/s/AKfycbyfiEABcJuZyws2HKD6dDXssAHkj6jTCX9n2hI8hN3zu1i51h_bhh86VGtOMFRmpphi/exec";
+
+  var now = jakartaNow();
+  var month = now.getMonth();
+  var isOpen = month >= OPEN_MONTH_START && month <= OPEN_MONTH_END;
+
+  if (!isOpen) {
+    // Tampilkan state closed
+    openEl.hidden = true;
+    closedEl.hidden = false;
+
+    // Hitung tahun pembukaan berikutnya
+    var reopenYear = month > OPEN_MONTH_END ? now.getFullYear() + 1 : now.getFullYear();
+    var reopenDateEl = document.getElementById('pendaftaran-reopen-date');
+    if (reopenDateEl) reopenDateEl.textContent = 'Juli ' + reopenYear;
+    return;
+  }
+
+  // Tampilkan state open
+  openEl.hidden = false;
+  closedEl.hidden = true;
+
+  // ====== Countdown batas akhir (30 November 23:59 WIB) ======
+  var deadline = new Date(now.getFullYear(), OPEN_MONTH_END, 30, 23, 59, 59);
+  var countdownEl = document.getElementById('pendaftaran-countdown');
+
+  function updateCountdown() {
+    var diff = deadline - jakartaNow();
+    if (diff <= 0) {
+      if (countdownEl) countdownEl.textContent = 'Pendaftaran telah ditutup';
+      return;
+    }
+    var days = Math.floor(diff / 86400000);
+    var hours = Math.floor((diff % 86400000) / 3600000);
+    var minutes = Math.floor((diff % 3600000) / 60000);
+    var seconds = Math.floor((diff % 60000) / 1000);
+    if (countdownEl) {
+      countdownEl.textContent = days + ' hari ' +
+        pad2(hours) + ':' + pad2(minutes) + ':' + pad2(seconds);
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ====== Form submission ======
+  var nameInput = document.getElementById('nama');
+  var kelasInput = document.getElementById('kelas');
+  var asalSekolahInput = document.getElementById('asal-sekolah');
+  var nisnInput = document.getElementById('nisn');
+  var alamatInput = document.getElementById('alamat');
+  var waInput = document.getElementById('no-whatsapp');
+  var alasanInput = document.getElementById('alasan');
+  var agreeCheckbox = document.getElementById('agree');
+  var statusEl = document.getElementById('form-status-pendaftaran');
+  var submitBtn = document.getElementById('submit-btn-pendaftaran');
+  var hasSubmitted = false;
+
+  function showError(input, message) {
+    var err = document.getElementById(input.id + '-error');
+    if (err) err.textContent = message;
+    input.classList.add('invalid');
+  }
+  function clearError(input) {
+    var err = document.getElementById(input.id + '-error');
+    if (err) err.textContent = '';
+    input.classList.remove('invalid');
+  }
+
+  function validateField(input) {
+    if (!input) return true;
+    var result;
+
+    if (input === nameInput) {
+      result = validateName(input.value, 'Nama lengkap');
+    } else if (input === kelasInput) {
+      result = validateText(input.value, 'Kelas');
+    } else if (input === asalSekolahInput) {
+      result = validateText(input.value, 'Asal sekolah');
+    } else if (input === nisnInput) {
+      var v = (input.value || '').trim();
+      if (!v) result = { valid: false, message: 'NISN wajib diisi.' };
+      else if (!/^\d{10}$/.test(v)) result = { valid: false, message: 'NISN harus 10 digit angka.' };
+      else result = { valid: true, message: '' };
+    } else if (input === alamatInput) {
+      result = validateText(input.value, 'Alamat');
+    } else if (input === waInput) {
+      result = validateWhatsAppNumber(input.value);
+    } else if (input === alasanInput) {
+      result = validateText(input.value, 'Alasan', 10);
+    } else return true;
+
+    if (result.valid) clearError(input);
+    else showError(input, result.message);
+    return result.valid;
+  }
+
+  // Batasi NISN hanya angka & max 10
+  if (nisnInput) {
+    nisnInput.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+  }
+
+  [nameInput, kelasInput, asalSekolahInput, nisnInput, alamatInput, waInput, alasanInput].forEach(function (input) {
+    if (!input) return;
+    input.addEventListener('input', function () {
+      if (hasSubmitted) validateField(input);
+    });
+  });
+
+  if (agreeCheckbox) {
+    agreeCheckbox.addEventListener('change', function () {
+      if (!hasSubmitted) return;
+      var err = document.getElementById('agree-error');
+      if (err) err.textContent = agreeCheckbox.checked ? '' : 'Anda harus menyetujui syarat dan ketentuan.';
+    });
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    hasSubmitted = true;
+    var valid = true;
+
+    [nameInput, kelasInput, asalSekolahInput, nisnInput, alamatInput, waInput, alasanInput].forEach(function (input) {
+      if (!input) return;
+      if (!validateField(input)) valid = false;
+    });
+
+    if (agreeCheckbox && !agreeCheckbox.checked) {
+      var agreeErr = document.getElementById('agree-error');
+      if (agreeErr) agreeErr.textContent = 'Anda harus menyetujui syarat dan ketentuan.';
+      valid = false;
+    }
+
+    // Validasi hCaptcha
+    var state = captchaState.pendaftaran;
+    var captchaResponse = form.querySelector('[name="h-captcha-response"]');
+    var captchaError = document.getElementById('captcha-error-pendaftaran');
+
+    if (!BYPASS_CAPTCHA) {
+      if (typeof window.hcaptcha === 'undefined') {
+        if (captchaError) captchaError.textContent = 'Captcha gagal dimuat. Refresh halaman lalu coba lagi.';
+        valid = false;
+      } else if (!captchaResponse || !captchaResponse.value) {
+        if (captchaError) captchaError.textContent = 'Silakan selesaikan verifikasi captcha terlebih dahulu.';
+        valid = false;
+      } else if (state.verifying) {
+        if (captchaError) captchaError.textContent = 'Captcha masih dalam proses verifikasi. Mohon tunggu...';
+        valid = false;
+      } else if (!state.verified) {
+        if (captchaError) captchaError.textContent = state.errorMessage || 'Captcha belum terverifikasi. Silakan selesaikan ulang.';
+        if (window.hcaptcha) { try { window.hcaptcha.reset(); } catch (err) {} }
+        valid = false;
+      }
+    }
+
+    if (!valid) {
+      var firstInvalid = form.querySelector('.invalid');
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        try { firstInvalid.focus({ preventScroll: true }); } catch (e) {}
+      }
+      return;
+    }
+
+    // Kumpulkan data
+    var formData = new URLSearchParams();
+    formData.append('nama', nameInput.value);
+    formData.append('kelas', kelasInput.value);
+    formData.append('asal-sekolah', asalSekolahInput.value);
+    formData.append('nisn', nisnInput.value);
+    formData.append('alamat', alamatInput.value);
+    formData.append('no-whatsapp', waInput.value);
+    formData.append('alasan', alasanInput.value);
+
+    try {
+      if (submitBtn) submitBtn.disabled = true;
+      statusEl.textContent = 'Mengirim...';
+
+      var res = await fetch(GOOGLE_SCRIPT_URL_PENDAFTARAN, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
+      });
+
+      if (res.ok) {
+        form.reset();
+        hasSubmitted = false;
+        captchaState.pendaftaran = { verified: false, verifying: false, errorMessage: '' };
+        if (window.hcaptcha) window.hcaptcha.reset();
+        statusEl.textContent = '';
+        if (submitBtn) submitBtn.disabled = false;
+        showSuccessOverlay(
+          'Pendaftaran Berhasil!',
+          'Terima kasih telah mendaftar. Kami akan segera menghubungi Anda melalui WhatsApp.'
+        );
+      } else {
+        statusEl.textContent = 'Gagal mengirim. Silakan coba lagi.';
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    } catch (err) {
+      statusEl.textContent = 'Terjadi kesalahan jaringan.';
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
 })();

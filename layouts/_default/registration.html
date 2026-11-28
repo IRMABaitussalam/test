@@ -1,0 +1,165 @@
+{{ define "main" }}
+<article class="page-pendaftaran">
+  <header class="page-header reveal">
+    <p class="section-kicker"><i class="fa-solid fa-user-plus"></i> Open Recruitment</p>
+    <h1>{{ .Title }}</h1>
+    {{ partial "divider.html" . }}
+    <p class="page-description">
+      Bergabunglah bersama IRMA Baitussalam SMAN 22 Garut. Isi formulir di bawah ini untuk menjadi anggota baru.
+    </p>
+  </header>
+
+  <!-- STATE: DALAM PERIODE PENDAFTARAN -->
+  <div id="pendaftaran-open" hidden>
+    <!-- Countdown sisa waktu -->
+    <div class="pendaftaran-deadline reveal">
+      <div class="pendaftaran-deadline-icon">
+        <i class="fa-solid fa-hourglass-half"></i>
+      </div>
+      <div class="pendaftaran-deadline-text">
+        <span class="pendaftaran-deadline-label">Pendaftaran ditutup dalam</span>
+        <span class="pendaftaran-deadline-time" id="pendaftaran-countdown">-- hari --:--:--</span>
+      </div>
+    </div>
+
+    <!-- Contact Person (reuse class kontak) -->
+    <div class="contact-persons reveal delay-1">
+      <h3><i class="fa-solid fa-address-book"></i> Contact Person</h3>
+      <ul class="contact-list">
+        <li>
+          <i class="fa-solid fa-envelope" style="color:var(--accent)"></i>
+          <div class="contact-text">
+            <strong>Email:</strong>
+            <a href="mailto:irmabaitussalam22garut@gmail.com">irmabaitussalam22garut@gmail.com</a>
+          </div>
+        </li>
+        <li>
+          <i class="fa-brands fa-whatsapp"></i>
+          <div class="contact-text">
+            <strong>Kang Ridho:</strong>
+            <a href="https://api.whatsapp.com/send?phone=6285860536014" target="_blank" rel="noopener">+62 858-6053-6014</a>
+          </div>
+        </li>
+        <li>
+          <i class="fa-brands fa-whatsapp"></i>
+          <div class="contact-text">
+            <strong>Teh Risma:</strong>
+            <a href="https://api.whatsapp.com/send?phone=6285871658944" target="_blank" rel="noopener">+62 858-7165-8944</a>
+          </div>
+        </li>
+        <li>
+          <i class="fa-brands fa-whatsapp"></i>
+          <div class="contact-text">
+            <strong>Teh Rosalita:</strong>
+            <a href="https://api.whatsapp.com/send?phone=6283111061487" target="_blank" rel="noopener">+62 831-1106-1487</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Form Pendaftaran -->
+    <form id="pendaftaran-form" class="contact-form reveal delay-2" novalidate>
+      <div class="form-group">
+        <label for="nama"><i class="fa-solid fa-user"></i> Nama Lengkap <span class="required">*</span></label>
+        <input type="text" id="nama" name="nama" required minlength="3" placeholder="Contoh: Gilang Ramdani">
+        <span class="form-error-message" id="nama-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="kelas"><i class="fa-solid fa-school"></i> Kelas <span class="required">*</span></label>
+        <input type="text" id="kelas" name="kelas" required placeholder="Contoh: X - 1">
+        <span class="form-error-message" id="kelas-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="asal-sekolah"><i class="fa-solid fa-building"></i> Asal Sekolah (SMP) <span class="required">*</span></label>
+        <p class="form-hint">Bagi yang kelas 10, tuliskan asal SMP.</p>
+        <input type="text" id="asal-sekolah" name="asal-sekolah" required placeholder="Contoh: SMP Negeri 1 Cisompet">
+        <span class="form-error-message" id="asal-sekolah-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="nisn"><i class="fa-solid fa-id-card"></i> NISN <span class="required">*</span></label>
+        <p class="form-hint">10 digit, lihat di ijazah SMP/SD.</p>
+        <input type="text" id="nisn" name="nisn" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="XXXXXXXXXX">
+        <span class="form-error-message" id="nisn-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="alamat"><i class="fa-solid fa-map-pin"></i> Alamat <span class="required">*</span></label>
+        <input type="text" id="alamat" name="alamat" required placeholder="Contoh: Kp. Cisompet Kaum">
+        <span class="form-error-message" id="alamat-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="no-whatsapp"><i class="fa-brands fa-whatsapp"></i> Nomor WhatsApp <span class="required">*</span></label>
+        <input type="tel" id="no-whatsapp" name="no-whatsapp" required placeholder="+62 8xx-xxxx-xxxx" pattern="[0-9+\- ]{10,20}" data-mask="+62 899-9999-99999">
+        <span class="form-error-message" id="no-whatsapp-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="alasan"><i class="fa-solid fa-comment-dots"></i> Alasan Masuk IRMA Baitussalam <span class="required">*</span></label>
+        <textarea id="alasan" name="alasan" rows="4" required minlength="10" placeholder="Tulis alasanmu..."></textarea>
+        <span class="form-error-message" id="alasan-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fa-solid fa-shield-halved"></i> Verifikasi <span class="required">*</span></label>
+        <div class="h-captcha"
+             data-sitekey="{{ .Site.Params.hcaptchaSiteKey }}"
+             data-callback="onCaptchaPendaftaranSuccess"
+             data-expired-callback="onCaptchaPendaftaranExpired"></div>
+        <span class="form-error-message" id="captcha-error-pendaftaran"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="agree" name="agree" required>
+          <span>Dengan mengklik tombol "Kirim Sekarang", Anda sudah menyetujui
+            <a href="{{ "syarat-ketentuan/" | relURL }}">Syarat & Ketentuan</a>,
+            <a href="{{ "kebijakan-privasi/" | relURL }}">Kebijakan Privasi</a>, dan
+            <a href="{{ "pedoman-komunitas/" | relURL }}">Pedoman Komunitas</a> kami.
+          </span>
+        </label>
+        <span class="form-error-message" id="agree-error"></span>
+      </div>
+
+      <button type="submit" class="btn-primary btn-block" id="submit-btn-pendaftaran">
+        <i class="fa-solid fa-paper-plane"></i> Kirim Sekarang
+      </button>
+      <p id="form-status-pendaftaran" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <!-- STATE: DI LUAR PERIODE PENDAFTARAN -->
+  <div id="pendaftaran-closed" class="pendaftaran-closed reveal" hidden>
+    <div class="pendaftaran-closed-icon">
+      <i class="fa-solid fa-lock"></i>
+    </div>
+    <h2>Formulir Ditutup</h2>
+    <p>Pendaftaran anggota baru IRMA Baitussalam saat ini sedang ditutup.</p>
+    <p class="pendaftaran-closed-info">
+      <i class="fa-regular fa-calendar"></i>
+      Formulir akan dibuka kembali pada <strong id="pendaftaran-reopen-date">Juli</strong>
+    </p>
+    <p class="pendaftaran-closed-contact">
+      Ada pertanyaan? Hubungi kami via
+      <a href="{{ "kontak/" | relURL }}">halaman kontak</a>.
+    </p>
+  </div>
+
+  <!-- Success Overlay (reuse) -->
+  <div id="success-overlay" class="success-overlay" aria-hidden="true">
+    <div class="success-content">
+      <button class="success-close" id="close-success" aria-label="Tutup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2>Pendaftaran Berhasil!</h2>
+      <p id="success-message">Terima kasih telah mendaftar. Kami akan segera menghubungi Anda.</p>
+    </div>
+  </div>
+</article>
+{{ end }}

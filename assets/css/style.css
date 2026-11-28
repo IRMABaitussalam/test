@@ -1000,3 +1000,130 @@ body.no-scroll { overflow: hidden; }
   .achievement-list { grid-template-columns: repeat(3, 1fr); }
   .gallery-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* =========================================================
+   PENDAFTARAN (Open Recruitment)
+   ========================================================= */
+.page-pendaftaran .pendaftaran-deadline {
+  max-width: 620px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+  color: #fff;
+}
+
+.pendaftaran-deadline-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+.pendaftaran-deadline-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.pendaftaran-deadline-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.pendaftaran-deadline-time {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Closed state */
+.pendaftaran-closed {
+  max-width: 560px;
+  margin: 2rem auto;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.pendaftaran-closed-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+}
+
+.pendaftaran-closed h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.pendaftaran-closed p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.pendaftaran-closed-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  color: var(--accent) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600;
+  margin: 0.5rem 0 1rem !important;
+}
+
+[data-theme="dark"] .pendaftaran-closed-info {
+  background: rgba(52, 211, 153, 0.15);
+}
+
+.pendaftaran-closed-contact {
+  font-size: 0.82rem !important;
+  color: var(--text-soft) !important;
+}
+
+.pendaftaran-closed-contact a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.2s;
+}
+
+.pendaftaran-closed-contact a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* NISN input khusus angka */
+#nisn {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.15em;
+}

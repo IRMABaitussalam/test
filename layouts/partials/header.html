@@ -24,6 +24,9 @@
       <a href="{{ "kuesioner/" | relURL }}" class="{{ if strings.Contains .RelPermalink "kuesioner" }}active{{ end }}">
         <i class="fa-solid fa-clipboard-list"></i> Kuesioner
       </a>
+      <a href="{{ "pendaftaran-anggota-baru/" | relURL }}" class="{{ if strings.Contains .RelPermalink "pendaftaran" }}active{{ end }}">
+    <i class="fa-solid fa-user-plus"></i> Pendaftaran
+  </a>
       <a href="{{ "kontak/" | relURL }}" class="{{ if strings.Contains .RelPermalink "kontak" }}active{{ end }}">
         <i class="fa-solid fa-envelope"></i> Kontak
       </a>
