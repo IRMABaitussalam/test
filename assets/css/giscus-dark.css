@@ -156,8 +156,11 @@ main .gsc-comment-box-textarea {
   border-bottom-right-radius: 0 !important;
   border: 1px solid var(--color-border-default) !important;
   border-bottom: 1px dashed var(--color-border-default) !important;
-  background-color: var(--color-canvas-inset) !important;
+  background-color: var(--color-canvas-subtle) !important;
   color: var(--color-fg-default) !important;
+}
+main .gsc-comment-box-textarea:focus {
+  background-color: var(--color-canvas-default) !important;
 }
 
 main .gsc-comment-box-textarea-extras {
@@ -167,7 +170,7 @@ main .gsc-comment-box-textarea-extras {
   border-bottom-right-radius: 14px !important;
   border: 1px solid var(--color-border-default) !important;
   border-top: none !important;
-  background-color: var(--color-canvas-subtle) !important;
+  background-color: var(--color-canvas-inset) !important;
 }
 
 main .gsc-comment-box-write:focus-within {
