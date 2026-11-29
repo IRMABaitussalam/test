@@ -1409,7 +1409,7 @@ body.no-scroll { overflow: hidden; }
   box-shadow: var(--shadow-md);
   margin-bottom: 1.5rem;
   display: flex;
-  gap: 0.75rem;
+  gap: 1.05rem;
   align-items: flex-start;
 }
 .quote-single-mark {
@@ -1602,7 +1602,7 @@ body.no-scroll { overflow: hidden; }
 /* Anda tidak bisa menargetkan elemen di dalam iframe,
    tetapi Anda bisa menata containernya. */
 iframe.giscus-frame {
-  width: 100%;
+  width: 99.9%;
   border: none;
   border-radius: 20px;
   /* Latar belakang transparan agar menyatu dengan card */
