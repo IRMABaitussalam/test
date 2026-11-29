@@ -20,7 +20,7 @@
 
   <blockquote class="quote-single-body reveal delay-1">
     <i class="fa-solid fa-quote-left quote-single-mark"></i>
-    <p>{{ .Params.quote }}</p>
+    <p>{{ .Params.quote | safeHTML }}</p>
   </blockquote>
 
   {{ if or .Params.social .Params.download }}
