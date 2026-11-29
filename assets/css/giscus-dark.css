@@ -106,7 +106,7 @@ main .gsc-comment-box-tabs {
   background-color: var(--color-canvas-subtle) !important;
 }
 main .gsc-comment-box-tabs button {
-  border-radius: 20px 20px 0 0 !important;
+  border-radius: 14px 14px 0 0 !important;
 }
 main .gsc-comment-box-tabs .BtnGroup-item {
   border: none !important;
@@ -127,7 +127,12 @@ main .gsc-comment-box-tabs .BtnGroup-item:hover {
   color: var(--color-fg-default) !important;
   background: transparent !important;
 }
-
+main .input-contrast:focus {
+  outline: none;
+  border-color: var(--color-accent-fg);
+  background: var(--color-canvas-default);
+  box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.12);
+}
 main .btn {
   border-radius: 999px !important;
   border: 1px solid var(--color-btn-border) !important;
