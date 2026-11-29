@@ -103,8 +103,11 @@ main .gsc-comment-box {
 
 /* 2. Tab "Tulis" / "Pratinjau" — bedakan yang aktif */
 main .gsc-comment-box-tabs {
-  border-radius: 50px 50px 0 0 !important;
+  border-radius: 20px 20px 0 0 !important;
   background-color: var(--color-canvas-subtle) !important;
+}
+main .gsc-comment-box-tabs button {
+  border-radius: 20px 20px 0 0 !important;
 }
 main .gsc-comment-box-tabs .BtnGroup-item {
   border: none !important;
