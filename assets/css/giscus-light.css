@@ -107,7 +107,6 @@ main .gsc-comment-box-tabs {
   background-color: var(--color-canvas-subtle) !important;
 }
 main .gsc-comment-box-tabs button {
-  font-weight: 600 !important;
   border-radius: 14px 14px 0 0 !important;
 }
 main .gsc-comment-box-tabs .BtnGroup-item {
@@ -132,7 +131,7 @@ main .gsc-comment-box-tabs .BtnGroup-item:hover {
 
 /* 4. Tombol — lebih menyatu */
 main .btn {
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   border-radius: 999px !important;
   border: 1px solid var(--color-btn-border) !important;
   background-color: var(--color-btn-bg) !important;
