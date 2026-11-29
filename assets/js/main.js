@@ -1305,7 +1305,7 @@ async function loadHadith() {
   try {
     var data = await fetchWithMinuteCache(API_BASE + '/hadis/enc/random');
 
-    var arab = data.arab || data.arabic || data.text.ar || '';
+    var arab = data.arab || data.arabic || '';
     var text = '';
     if (typeof data.text === 'string') text = data.text;
     else if (data.text && typeof data.text === 'object') {
