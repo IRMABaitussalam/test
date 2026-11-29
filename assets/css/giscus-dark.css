@@ -159,9 +159,6 @@ main .gsc-comment-box-textarea {
   background-color: var(--color-canvas-default) !important;
   color: var(--color-fg-default) !important;
 }
-main .gsc-comment-box-textarea:focus {
-  border-radius: 14px 14px 14px 14px !important;
-}
 
 main .gsc-comment-box-textarea-extras {
   border-top-left-radius: 0 !important;
@@ -171,4 +168,12 @@ main .gsc-comment-box-textarea-extras {
   border: 1px solid var(--color-border-default) !important;
   border-top: none !important;
   background-color: var(--color-canvas-subtle) !important;
+}
+
+main .gsc-reactions-count {
+  font-family: var(--font-family-serif) !important;
+}
+
+main .gsc-comment-replies-count {
+  font-family: var(--font-family-serif) !important;
 }
