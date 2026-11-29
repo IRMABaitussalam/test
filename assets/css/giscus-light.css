@@ -128,7 +128,12 @@ main .gsc-comment-box-tabs .BtnGroup-item:hover {
   color: var(--color-fg-default) !important;
   background: transparent !important;
 }
-
+main .gsc-comment-box-write:focus-within {
+  outline: none;
+  border-color: var(--color-accent-fg);
+  background: var(--color-canvas-default);
+  box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.12);
+}
 /* 4. Tombol — lebih menyatu */
 main .btn {
   border-radius: 999px !important;
