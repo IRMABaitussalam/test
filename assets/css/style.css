@@ -1587,8 +1587,6 @@ body.no-scroll { overflow: hidden; }
    ========================================================= */
 .giscus-container {
   margin-top: 1.5rem;
-  /* Samakan dengan gaya card komentar Anda */
-  border-radius: var(--radius-lg);
   overflow: hidden; /* Penting agar iframe mengikuti border radius */
 }
 

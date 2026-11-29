@@ -125,6 +125,7 @@ main .gsc-comment-box-tabs .BtnGroup-item[aria-selected="true"] {
   font-weight: 700 !important;
 }
 main .gsc-comment-box-tabs .BtnGroup-item:hover {
+  border-radius: 20px 20px 0 0 !important;
   color: var(--color-fg-default) !important;
   background: transparent !important;
 }
