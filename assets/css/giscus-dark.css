@@ -124,7 +124,6 @@ main .gsc-comment-box-tabs .BtnGroup-item[aria-selected="true"] {
   font-weight: 700 !important;
 }
 main .gsc-comment-box-tabs .BtnGroup-item:hover {
-  border-radius: 20px 20px 0 0 !important;
   color: var(--color-fg-default) !important;
   background: transparent !important;
 }
@@ -159,6 +158,9 @@ main .gsc-comment-box-textarea {
   border-bottom: 1px dashed var(--color-border-default) !important;
   background-color: var(--color-canvas-default) !important;
   color: var(--color-fg-default) !important;
+}
+main .gsc-comment-box-textarea:focus {
+  border-radius: 20px !important;
 }
 
 main .gsc-comment-box-textarea-extras {
