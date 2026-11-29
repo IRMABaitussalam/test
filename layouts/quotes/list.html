@@ -21,11 +21,6 @@
   <div class="quotes-list" id="quotes-list">
     {{ range .Pages.ByParam "number" }}
       <a href="{{ .RelPermalink }}" class="quote-card reveal" data-search="{{ .Title }} {{ .Params.author }} {{ .Params.quote }}">
-        {{ with .Params.image }}
-        <div class="quote-card-thumb">
-          <img src="{{ . | relURL }}" alt="Quote {{ $.Title }}" loading="lazy">
-        </div>
-        {{ end }}
         <div class="quote-card-content">
           <div class="quote-card-header">
             <span class="quote-card-badge">{{ .Title }}</span>
