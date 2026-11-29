@@ -1,8 +1,9 @@
 {{- range hugo.Data.quotes -}}
+  {{- $date := time.AsTime (string .date) -}}
   {{- $.AddPage (dict
     "path"      (printf "%d" .number)
     "title"     (printf "Quotes Part #%d" .number)
-    "date"      (time.AsTime .date)
+    "dates"     (dict "date" $date)
     "weight"    .number
     "type"      "quotes"
     "params"    (dict

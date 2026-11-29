@@ -9,7 +9,7 @@
     youtube: "https://youtube.com/shorts/rQYuyhuAjzs"
     tiktok: "https://vm.tiktok.com/ZSMyHyuuj/"
   download:
-    hd: "/quote-images/quotes-part-1.jpg"
+    hd: "https://irmabaitussalam.github.io/quote-images/quotes-part-1.jpg"
     normal: "https://pbs.twimg.com/media/FtJyr9XagAA3Xlu?format=jpg&name=large"
     low: "https://pbs.twimg.com/media/FtJyr9XagAA3Xlu?format=jpg&name=medium"
 
@@ -17,22 +17,28 @@
   date: 2023-04-08
   author: "Siti Patimah Nurhamidah"
   quote: "Kesopanan lebih dihargai daripada umur, karena etika dilihat dari tutur katanya, bukan dari umurnya."
-  image: "/quote-images/quotes-part-2.jpg"
+  image: "https://pbs.twimg.com/media/FtKlpT0aQAIPEWz?format=jpg&name=medium"
   social:
-    facebook: ""
-    x: ""
-    youtube: ""
-    tiktok: ""
-  download: {}
+    facebook: "https://www.facebook.com/share/p/1EABLsmhBp/"
+    x: "https://x.com/irmasman22garut/status/1644558955753123842"
+    youtube: "https://youtube.com/shorts/5oojZj1L8gs?si=jEftR5nesLtIciQQ"
+    tiktok: "https://vm.tiktok.com/ZSMyHjKaG/"
+  download:
+    hd: "https://irmabaitussalam.github.io/quote-images/quotes-part-2.jpg"
+    normal: "https://pbs.twimg.com/media/FtKlpT0aQAIPEWz?format=jpg&name=large"
+    low: "https://pbs.twimg.com/media/FtKlpT0aQAIPEWz?format=jpg&name=medium"
 
 - number: 3
-  date: 2023-04-10
-  author: "Gilang Ramdani"
-  quote: "Jangan menunggu jadi baik untuk berbuat baik. Justru dengan berbuat baik, kita menjadi lebih baik."
-  image: "/quote-images/quotes-part-3.jpg"
+  date: 2023-04-09
+  author: "Perdiyana"
+  quote: "Hidup itu harus seperti Fi'il Madkhori, mensyukuri dalam keadaan sekarang dan masa yang akan datang."
+  image: "https://pbs.twimg.com/media/FtOzfPZaMAA2Xzy?format=jpg&name=medium"
   social:
-    facebook: ""
-    x: ""
-    youtube: ""
-    tiktok: ""
-  download: {}
+    facebook: "https://www.facebook.com/share/p/14z1fwtkLS/"
+    x: "https://x.com/irmasman22garut/status/1644855912375660544"
+    youtube: "https://youtube.com/shorts/asqv7fgb91A?si=GIeuCTq4Y09BdZt-"
+    tiktok: "https://vm.tiktok.com/ZSMyQgSuY/"
+  download:
+    hd: "https://irmabaitussalam.github.io/quote-images/quotes-part-3.jpg"
+    normal: "https://pbs.twimg.com/media/FtOzfPZaMAA2Xzy?format=jpg&name=large"
+    low: "https://pbs.twimg.com/media/FtOzfPZaMAA2Xzy?format=jpg&name=medium"

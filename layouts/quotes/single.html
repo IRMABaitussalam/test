@@ -7,7 +7,7 @@
   <header class="quote-single-header reveal">
     <p class="section-kicker"><i class="fa-solid fa-quote-left"></i> {{ .Title }}</p>
     <div class="quote-single-meta">
-      <span><i class="fa-regular fa-calendar"></i> {{ .Date.Format "2 January 2006" }}</span>
+      <span><i class="fa-regular fa-calendar"></i> {{ .Date | time.Format "2 January 2006" }}</span>
       <span><i class="fa-solid fa-user"></i> {{ .Params.author }}</span>
     </div>
   </header>
@@ -40,9 +40,9 @@
       {{ if or .hd .normal .low }}
       <div class="quote-download">
         <span class="quote-action-label"><i class="fa-solid fa-download"></i> Unduh:</span>
-        {{ with .hd }}<a href="{{ . | relURL }}" download class="quote-download-btn">HD</a>{{ end }}
-        {{ with .normal }}<a href="{{ . | relURL }}" download class="quote-download-btn">Normal</a>{{ end }}
-        {{ with .low }}<a href="{{ . | relURL }}" download class="quote-download-btn">Low</a>{{ end }}
+        {{ with .hd }}<a href="{{ . }}" class="quote-download-btn" data-filename="quotes-part-{{ $.Params.number }}-hd.jpg">HD</a>{{ end }}
+        {{ with .normal }}<a href="{{ . }}" class="quote-download-btn" data-filename="quotes-part-{{ $.Params.number }}-normal.jpg">Normal</a>{{ end }}
+        {{ with .low }}<a href="{{ . }}" class="quote-download-btn" data-filename="quotes-part-{{ $.Params.number }}-low.jpg">Low</a>{{ end }}
       </div>
       {{ end }}
     {{ end }}
@@ -82,4 +82,36 @@
     {{ partial "giscus.html" . }}
   </section>
 </article>
+<script>
+document.querySelectorAll('.quote-download-btn').forEach(link => {
+  link.addEventListener('click', async function (e) {
+    e.preventDefault(); // Mencegah browser membuka link secara langsung
+
+    const url = this.href;
+    const customName = this.getAttribute('data-filename') || 'download';
+
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Gagal mengambil file');
+      
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+
+      // Buat elemen <a> sementara yang berada di origin yang sama (blob:)
+      const tempLink = document.createElement('a');
+      tempLink.href = blobUrl;
+      tempLink.download = customName;
+      document.body.appendChild(tempLink);
+      tempLink.click();
+
+      // Bersihkan memori
+      tempLink.remove();
+      URL.revokeObjectURL(blobUrl);
+    } catch (error) {
+      // Fallback: jika server eksternal memblokir CORS, buka link di tab baru
+      window.open(url, '_blank');
+    }
+  });
+});
+</script>
 {{ end }}

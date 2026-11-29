@@ -1,5 +1,6 @@
 baseURL = "https://irmabaitussalam.github.io/test/"
-locale = "id-id"
+locale = "id-ID"
+defaultContentLanguage = "id"
 title = "IRMA Baitussalam SMAN 22 Garut"
 enableRobotsTXT = true
 
