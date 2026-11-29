@@ -1,3 +1,12 @@
+@font-face {
+  font-family: 'LPMQ Isep Misbah';
+  src: url('../fonts/LPMQ Isep Misbah.woff2') format('woff2'),
+       url('../fonts/LPMQ Isep Misbah.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* =========================================================
    TOKENS
    ========================================================= */
@@ -446,7 +455,7 @@ body.no-scroll { overflow: hidden; }
 
 /* Quran */
 .quran-arabic {
-  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-family: 'LPMQ Isep Misbah'; /*'Amiri', 'Traditional Arabic', serif;*/
   font-size: 1.25rem; line-height: 1.85; text-align: right;
   color: var(--text); margin-bottom: 0.5rem; direction: rtl;
 }
@@ -461,7 +470,7 @@ body.no-scroll { overflow: hidden; }
 
 /* Hadith */
 .hadith-arabic {
-  font-family: 'Amiri', 'Traditional Arabic', serif;
+  font-family: 'LPMQ Isep Misbah';
   font-size: 1.1rem; line-height: 1.85; text-align: right;
   color: var(--text); margin-bottom: 0.5rem; direction: rtl;
 }
