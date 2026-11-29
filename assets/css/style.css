@@ -1604,6 +1604,7 @@ body.no-scroll { overflow: hidden; }
 iframe.giscus-frame {
   width: 100%;
   border: none;
+  border-radius: 20px;
   /* Latar belakang transparan agar menyatu dengan card */
   background-color: transparent;
 }
