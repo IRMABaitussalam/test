@@ -1,20 +1,8 @@
-# =========================================================
-# DATA QUOTES
-# =========================================================
-# Cara tambah quote:
-#   1. Salin blok di bawah
-#   2. Ganti number (auto jadi /quotes/part/{number}/)
-#   3. Ganti date, author, quote
-#   4. Isi image (opsional) — taruh gambar di static/quote-images/
-#   5. Isi social & download (opsional)
-# Simpan, Hugo otomatis generate halaman baru.
-# =========================================================
-
 - number: 1
   date: 2023-04-08
   author: "Tiara Putri"
   quote: "Apa yang menurutmu baik, belum tentu baik di hadapan Allah. Apa yang menurutmu buruk, belum tentu buruk di hadapan Allah. Allah tahu. Sedangkan kamu tidak."
-  image: "/quote-images/quotes-part-1.jpg"
+  image: "https://pbs.twimg.com/media/FtJyr9XagAA3Xlu?format=jpg&name=medium"
   social:
     facebook: "https://www.facebook.com/100091427423487/posts/115941978130049/"
     x: "https://x.com/irmasman22garut/status/1644502961454977024"
@@ -22,8 +10,8 @@
     tiktok: "https://vm.tiktok.com/ZSMyHyuuj/"
   download:
     hd: "/quote-images/quotes-part-1.jpg"
-    normal: "/quote-images/quotes-part-1-normal.jpg"
-    low: "/quote-images/quotes-part-1-low.jpg"
+    normal: "https://pbs.twimg.com/media/FtJyr9XagAA3Xlu?format=jpg&name=large"
+    low: "https://pbs.twimg.com/media/FtJyr9XagAA3Xlu?format=jpg&name=medium"
 
 - number: 2
   date: 2023-04-08
