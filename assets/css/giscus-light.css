@@ -163,7 +163,7 @@ main .gsc-comment-box-textarea {
   color: var(--color-fg-default) !important;
 }
 main .gsc-comment-box-textarea:focus {
-  border-radius: 20px !important;
+  border-radius: 14px 14px 14px 14px !important;
 }
 
 /* 6. Info Markdown — menyatu dengan textarea (atas tanpa radius, bawah pakai radius) */

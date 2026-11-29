@@ -160,7 +160,7 @@ main .gsc-comment-box-textarea {
   color: var(--color-fg-default) !important;
 }
 main .gsc-comment-box-textarea:focus {
-  border-radius: 20px !important;
+  border-radius: 14px 14px 14px 14px !important;
 }
 
 main .gsc-comment-box-textarea-extras {
