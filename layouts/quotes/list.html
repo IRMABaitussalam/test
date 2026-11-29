@@ -29,7 +29,7 @@
               {{ .Date.Format "2 January 2006" }}
             </span>
           </div>
-          <p class="quote-card-text">"{{ .Params.quote }}"</p>
+          <p class="quote-card-text">"{{ .Params.quote | safeHTML }}"</p>
           <div class="quote-card-footer">
             <span class="quote-card-author">
               <i class="fa-solid fa-user"></i>
